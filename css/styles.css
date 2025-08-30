@@ -1,0 +1,1036 @@
+@font-face {
+  font-family: 'MuseoSlab';
+  src: url('../assets/fonts/Museo_slab_500.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'MuseoSlab';
+  src: url('../assets/fonts/Museo_slab_300.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'MuseoSlab';
+  src: url('../assets/fonts/Museo_slab_100.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Helvetical Neue';
+  src: url('../assets/fonts/HelveticaNeueMedium.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Helvetical Neue';
+  src: url('../assets/fonts/HelveticaNeueThin.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'CustomFont', sans-serif;
+  background: #fff;
+  color: #000;
+}
+
+/* Loader Overlay */
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+/* Spinner */
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid #e0e0e0;
+  border-top: 6px solid #3971B1;
+  /* brand blue */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hide Loader after page load */
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+
+/* ===== NAVBAR BASE ===== */
+.navbar {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  background: transparent;
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.4s ease;
+}
+
+/* When scrolled past threshold */
+.navbar.scrolled {
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Hide on scroll down */
+.navbar.hide {
+  transform: translateY(-100%);
+}
+
+/* Show when scrolling up or stop */
+.navbar.show {
+  transform: translateY(0);
+}
+
+/* Hide breadcrumb by default */
+.breadcrumb {
+  display: none;
+  font-size: 22px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.container {
+  margin: 0 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  border-bottom: 1px solid rgba(183, 183, 183, 0.082);
+}
+
+.logo {
+  background: #E4E4E4;
+  width: 88px;
+  height: 35px;
+  font-size: 13px;
+  font-family: 'MuseoSlab', serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #3C3C3C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-links ul {
+  list-style: none;
+  display: flex;
+  width: 590px;
+  justify-content: space-between;
+  height: 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #3C3C3C;
+  height: 15px;
+  font-size: 13px;
+  font-family: 'MuseoSlab', serif;
+  font-weight: 500;
+  letter-spacing: 0.26px;
+  text-transform: uppercase;
+
+}
+
+
+.nav-links a:hover {
+  color: #3971B1;
+}
+
+.contact-section {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+
+}
+
+.contact-container {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+
+}
+
+/* Left column */
+.contact-form {
+  margin-top: 165px;
+  margin-left: 100px;
+}
+
+.contact-form h2 {
+  font-size: 36px;
+  font-family: 'MuseoSlab', serif;
+  font-weight: 300;
+  margin-bottom: 70px;
+  color: #3C3C3C;
+}
+
+.contact-form .subtitle {
+  font-size: 22px;
+  color: #646464;
+  line-height: 44px;
+  font-family: 'MuseoSlab', serif;
+  font-weight: 100;
+  margin-bottom: 100px;
+}
+
+.enquiry-link {
+  font-size: 26px;
+  font-family: 'MuseoSlab', serif;
+  font-weight: 300;
+  color: #3971B1;
+  margin-bottom: 70px;
+}
+
+/* Apply to both normal form and popup form */
+.contact-form form,
+.popup-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.popup-content form {
+  margin-top: 70px;
+}
+
+.contact-form input,
+.popup-content input {
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid #c0bfbf7f;
+  font-family: 'Helvetica Neue', sans-serif;
+  font-weight: 200;
+  font-size: 16px;
+  color: #8E8E8E;
+  outline: none;
+}
+
+.contact-form button,
+.popup-content button[type="submit"] {
+  background: #3971B1;
+  color: #fff;
+  border: none;
+  width: 150px;
+  height: 40px;
+  margin-top: 20px;
+  cursor: pointer;
+  font-family: 'MuseoSlab', serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 14px;
+  align-self: flex-end;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(57, 113, 177, 0.2);
+}
+
+/* Hover effect */
+.contact-form button:hover,
+.popup-content button[type="submit"]:hover {
+  background: #28558b;
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 6px 16px rgba(57, 113, 177, 0.35);
+}
+
+.contact-form button:active,
+.popup-content button[type="submit"]:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 0 3px 8px rgba(57, 113, 177, 0.25);
+}
+
+
+
+
+/* Custom Dropdown */
+.custom-dropdown {
+  position: relative;
+
+  font-family: 'Helvetical Neue';
+  font-weight: 200;
+  font-size: 16px;
+  color: #8E8E8E;
+}
+
+.dropdown-selected {
+  border-bottom: 1px solid #c0bfbf7f;
+  padding: 12px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-family: 'Helvetica Neue', sans-serif;
+  font-weight: 200;
+}
+
+.dropdown-selected img.arrow {
+  width: 12px;
+  transition: transform 0.3s ease;
+}
+
+.custom-dropdown.active .arrow {
+  transform: rotate(180deg);
+}
+
+/* Dropdown list */
+.dropdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #FAFAFA;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  z-index: 10;
+  overflow-y: auto;
+}
+
+/* For Chrome, Edge, Safari */
+.dropdown-list::-webkit-scrollbar {
+  width: 8px;
+  /* scrollbar width */
+  height: 8px;
+  /* scrollbar height (for horizontal if needed) */
+}
+
+
+
+/* For Firefox */
+.dropdown-list {
+  scrollbar-width: thin;
+  /* makes scrollbar thin */
+  scrollbar-color: #888 #f0f0f0;
+  /* thumb color | track color */
+}
+
+.custom-dropdown.active .dropdown-list {
+  max-height: 200px;
+  opacity: 1;
+}
+
+.dropdown-list li {
+  padding: 28px 15px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #c0bfbf7f;
+
+}
+
+.dropdown-list li:last-child {
+  border-bottom: none;
+}
+
+.dropdown-list li:hover {
+  background: #f4f8ff;
+}
+
+.dropdown-list li .tick {
+  display: none;
+  width: 24px;
+}
+
+.dropdown-list li.selected .tick {
+  display: inline;
+}
+
+/* Overlay */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  /* hidden initially */
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Popup Box */
+.popup-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  width: 500px;
+  max-width: 90%;
+  position: relative;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 34px;
+  cursor: pointer;
+  color: #3971B1;
+}
+
+/* Right column */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.map {
+  width: 729px;
+  height: 638px;
+  margin-bottom: 60px;
+  overflow: hidden;
+  position: relative;
+}
+
+.map>img {
+  min-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  transform: translateX(50px);
+  /* keeps shifted */
+}
+
+.map-marker {
+  position: absolute;
+  top: 65%;
+  /* relative to map height */
+  left: 47%;
+  /* relative to map width */
+  width: 60px;
+  height: 60px;
+  transform: translate(-50%, -50%);
+  /* center the marker */
+}
+
+.info-main {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+
+}
+
+.info-sub-main {
+
+  width: 479px;
+  margin-right: 120.5px;
+
+}
+
+.info-main-title p {
+  font-size: 28px;
+  font-family: 'MuseoSlab', serif;
+  font-weight: 300;
+  color: #383838;
+  margin-bottom: 50.02px;
+  line-height: 42px;
+}
+
+.info-sub-title p {
+  font-size: 16px;
+  font-family: 'MuseoSlab', serif;
+  font-weight: 300;
+  line-height: 32px;
+  color: #8E8E8E;
+
+}
+
+.info-block {
+  margin-top: 50px;
+}
+
+.info-title {
+  font-size: 26px;
+  font-family: 'MuseoSlab', serif;
+  font-weight: 300;
+  color: #3971B1;
+  margin-bottom: 30px;
+}
+
+.info-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  font-family: 'MuseoSlab', serif;
+  font-weight: 300;
+  font-size: 16px;
+  color: #8E8E8E;
+
+}
+
+.enquiry-btn-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.enquiry-btn {
+  display: none;
+  font-size: 12px;
+  font-family: 'MuseoSlab', serif;
+
+  font-weight: 500;
+  border: none;
+  background-color: #3971B1;
+  /* blue button */
+  color: #fff;
+  cursor: pointer;
+
+}
+
+.enquiry-btn:hover {
+  background-color: #005bb5;
+}
+
+.footer {
+  background-color: #f5f5f5;
+  /* same light gray from design */
+  padding: 60px 0px 0px 0px;
+  font-family: 'MuseoSlab', serif;
+  font-weight: 500;
+  margin-top: 120px;
+}
+
+.footer-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 190px;
+  margin-left: 100px;
+}
+
+.footer-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  font-family: 'MuseoSlab', serif;
+  font-weight: 500;
+  color: #3C3C3C;
+  background: #E4E4E4;
+  width: 88px;
+  height: 35px;
+  text-transform: uppercase;
+  letter-spacing: 0.26px;
+  line-height: 15px;
+}
+
+.footer-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav li {
+  margin-bottom: 16px;
+
+
+}
+
+.footer-nav a {
+  text-decoration: none;
+  font-size: 13px;
+  font-family: 'MuseoSlab', serif;
+  font-weight: 300;
+  color: #383838;
+  letter-spacing: 0.26px;
+
+}
+
+.footer-newsletter {
+  width: 260px;
+}
+
+.newsletter-title {
+  font-size: 18px;
+  font-family: 'MuseoSlab', serif;
+  font-weight: 500;
+  color: #818181;
+  line-height: 22px;
+  /* lighter gray as in design */
+  margin-bottom: 19.98px;
+}
+
+.footer-newsletter form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-newsletter input {
+  width: 272px;
+  padding: 12px;
+  font-size: 13px;
+  color: #818181;
+  border: 1px solid #F0F0F0;
+  border-radius: 2px;
+  opacity: 1;
+
+}
+
+.footer-newsletter button {
+  background: #3971B1;
+  /* base blue */
+  color: #fff;
+  font-family: 'MuseoSlab', serif;
+  line-height: 14px;
+  font-size: 12px;
+  font-weight: 300;
+  width: 130px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(57, 113, 177, 0.2);
+}
+
+/* Hover effect */
+.footer-newsletter button:hover {
+  background: #28558b;
+  /* darker shade */
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 6px 16px rgba(57, 113, 177, 0.35);
+}
+
+/* Click effect */
+.footer-newsletter button:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 0 3px 8px rgba(57, 113, 177, 0.25);
+}
+
+.copyright {
+  margin-top: 50.1px;
+  margin-left: 100px;
+  margin-right: 100px;
+  display: flex;
+  justify-content: space-between;
+  height: 57px;
+  align-items: center;
+  border-top: 1px solid #F0F0F0;
+}
+
+.copyright p {
+  color: #818181;
+  font-family: 'MuseoSlab', serif;
+  line-height: 38px;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+/* Large tablets */
+@media (max-width: 1200px) {
+  .footer-container {
+    gap: 140px;
+  }
+}
+
+/* Mobile behavior */
+@media (max-width: 910px) {
+
+  .container {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .nav-links {
+    display: none;
+    /* hide normal nav */
+  }
+
+  .breadcrumb {
+    display: block;
+    /* show hamburger */
+  }
+
+  .navbar .dropdown-list {
+    width: 100%;
+    position: absolute;
+    top: 80px;
+    /* just below navbar */
+    left: 0;
+    right: 0;
+    background: #FAFAFA;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+    z-index: 99;
+  }
+
+  .dropdown-list.show {
+    max-height: 500px;
+    /* enough to show all */
+    opacity: 1;
+  }
+
+  .dropdown-list li {
+    border-bottom: 1px solid #eee;
+  }
+
+  .dropdown-list li a {
+    display: block;
+    padding: 14px 20px;
+    text-decoration: none;
+    color: #3C3C3C;
+    font-size: 13px;
+    font-family: 'MuseoSlab', serif;
+    font-weight: 500;
+    letter-spacing: 0.26px;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    /* for ripple effect */
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* Active/Clicked */
+  .dropdown-list li.active {
+    background: #3971B1;
+  }
+
+  .dropdown-list li.active a {
+    color: #fff;
+  }
+
+  /* Ripple effect */
+  .dropdown-list li a::after {
+    content: "";
+    position: absolute;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    transform: scale(0);
+    opacity: 0;
+    pointer-events: none;
+    width: 100px;
+    height: 100px;
+    transition: transform 0.5s ease, opacity 0.8s ease;
+  }
+
+  .dropdown-list li a:active::after {
+    transform: scale(4);
+    opacity: 1;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(4);
+  }
+}
+
+/* Tablets */
+@media (max-width: 980px) {
+  .footer-container {
+    gap: 100px;
+  }
+}
+
+/* Responsive below 800px */
+@media (max-width: 821px) {
+  .enquiry-btn {
+    display: block;
+    width: 335px;
+    height: 45px;
+  }
+
+  .enquiry-btn-section {
+    width: 100vw;
+  }
+
+  .info-main {
+    justify-content: center;
+  }
+
+  .info-sub-main {
+    margin-right: 0px;
+  }
+
+  .info-block {
+    width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-top: 70px;
+  }
+
+  /* Style for phone/email rows */
+  .info-contact p {
+    display: flex;
+    justify-content: space-between;
+    /* push label left & value right */
+    border-bottom: 1px solid #ccc;
+    padding: 24px 0;
+    font-size: 16px;
+    /* same as previous text */
+  }
+
+  /* Add labels before the text */
+  .info-contact p:first-child::before {
+    content: "Phone";
+  }
+
+  .info-contact p:last-child::before {
+    content: "Email";
+  }
+
+  .footer {
+    margin-top: 75px;
+    padding-top: 45px;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .footer-newsletter {
+    order: 1;
+    width: 335px;
+  }
+
+  .newsletter-title {
+    text-align: start;
+  }
+
+  .footer-newsletter input {
+    width: 100%;
+  }
+
+  .footer-newsletter button {
+
+    width: 100%;
+
+  }
+
+  /* Nav in middle with 2 columns */
+  .footer-nav {
+    order: 2;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .footer-nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px 30px;
+    padding: 0;
+    margin: 0 auto;
+    justify-items: center;
+  }
+
+  /* Logo at bottom */
+  .footer-logo {
+    order: 3;
+  }
+
+  .copyright {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    height: auto;
+    text-align: center;
+  }
+
+  .copyright .copyright-text {
+    order: 3;
+    align-self: center;
+    margin-top: 10px;
+  }
+
+
+  .contact-form {
+    display: none;
+  }
+
+
+  .info-text-wrapper {
+    position: absolute;
+    top: 125px;
+    /* this controls placement on map */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+
+  }
+
+  /* main title */
+  .info-main-title p {
+    font-size: 24px;
+    margin-bottom: 40px;
+    /* spacing below */
+  }
+
+  .info-sub-title p {
+    width: 258px;
+    font-size: 15px;
+    margin: 0;
+  }
+
+  .map {
+    width: 100vw;
+    /* full screen width container */
+
+  }
+
+  .map>img {
+    width: calc(100% + 71px);
+    /* make it wider than screen */
+    transform: translateX(71px);
+    /* push out */
+  }
+}
+
+@media (max-width: 550px) {
+  .info-block {
+    width: 100vw;
+  }
+}
+
+@media (max-width: 459px) {
+
+  .map {
+    width: 100vw;
+
+  }
+
+  .map>img {
+    width: calc(100% + 191px);
+    height: 100%;
+    object-fit: cover;
+    transform: translateX(71px);
+    /* shift */
+  }
+}
+
+@media (max-width: 375px) {
+
+  .popup-content {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    max-width: 100%;
+    overflow-y: auto;
+  }
+
+  .map {
+    width: 100vw;
+
+  }
+
+  .map>img {
+    width: calc(100% + 191px);
+    height: 100%;
+    object-fit: cover;
+    transform: translateX(51px);
+    /* shift */
+  }
+
+  .enquiry-btn-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-container {
+    width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .copyright {
+    width: 335px;
+    margin: 0;
+    margin-top: 90px;
+    margin-bottom: 50px;
+  }
+
+  .newsletter-title {
+
+    margin-bottom: 27.98px;
+  }
+
+
+  .footer-newsletter form {
+    gap: 0px;
+  }
+
+  .footer-newsletter input {
+    margin-bottom: 30px;
+  }
+
+  .footer-newsletter button {
+    height: 50px;
+  }
+
+  .footer-nav ul {
+
+    gap: 12px 41px;
+
+    justify-items: flex-start;
+  }
+}
+
+@media (max-width: 360px) {
+
+  .info-main-title p {
+    margin-bottom: 20px;
+  }
+
+}

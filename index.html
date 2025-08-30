@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Landing Page</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Loader -->
+    <div id="loader">
+      <div class="spinner"></div>
+    </div>
+
+    <header class="navbar">
+      <div class="container">
+        <div class="logo">LOGO</div>
+
+        <!-- Breadcrumb / Hamburger -->
+        <div class="breadcrumb" id="breadcrumb">
+          <img src="assets/icons/breadcrumb.svg" alt="" />
+          <!-- you can replace with an SVG icon -->
+        </div>
+
+        <!-- Nav Links -->
+        <nav class="nav-links">
+          <ul>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">NRI Area</a></li>
+            <li><a href="#">News & Thoughts</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Dropdown List for mobile -->
+        <ul class="dropdown-list" id="dropdownList">
+          <li><a href="#">Projects</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">NRI Area</a></li>
+          <li><a href="#">News & Thoughts</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="contact-section">
+      <div class="contact-container">
+        <!-- Left Column -->
+        <div class="contact-form">
+          <h2>Contact Us</h2>
+          <p class="subtitle">
+            When we aren’t changing landscapes,<br />
+            we’re making headlines.
+          </p>
+          <h3 class="enquiry-link">Send us an Enquiry</h3>
+
+          <form>
+            <input type="text" placeholder="Name" />
+            <input type="email" placeholder="Email Address" />
+            <input type="text" placeholder="Mobile Number" />
+
+            <!-- Custom Dropdown -->
+            <div class="custom-dropdown main-dropdown">
+              <div class="dropdown-selected">
+                <span>Query Type</span>
+                <img src="./assets/icons/dropdown.svg" alt="▼" class="arrow" />
+              </div>
+              <ul class="dropdown-list">
+                <li data-value="Projects">
+                  Projects <img src="./assets/icons/tick.svg" class="tick" />
+                </li>
+                <li data-value="Media">
+                  Media <img src="./assets/icons/tick.svg" class="tick" />
+                </li>
+                <li data-value="Career">
+                  Career <img src="./assets/icons/tick.svg" class="tick" />
+                </li>
+              </ul>
+            </div>
+
+            <!-- SECOND DROPDOWN (hidden by default) -->
+            <div class="custom-dropdown project-dropdown" style="display: none">
+              <div class="dropdown-selected">
+                <span>Select Project</span>
+                <img src="./assets/icons/dropdown.svg" alt="▼" class="arrow" />
+              </div>
+              <ul class="dropdown-list">
+                <li data-value="Project 1">
+                  Project 1 <img src="./assets/icons/tick.svg" class="tick" />
+                </li>
+                <li data-value="Project 2">
+                  Project 2 <img src="./assets/icons/tick.svg" class="tick" />
+                </li>
+                <li data-value="Project 3">
+                  Project 3 <img src="./assets/icons/tick.svg" class="tick" />
+                </li>
+              </ul>
+            </div>
+
+            <button type="submit">Send</button>
+          </form>
+        </div>
+
+        <!-- Right Column -->
+        <div class="contact-info">
+          <div class="map">
+            <img src="assets/images/map@2x.png" alt="Map" />
+            <div class="map-marker">
+              <img src="./assets/icons/map_marker.svg" alt="" />
+            </div>
+          </div>
+          <!-- Enquiry Button -->
+          <div class="enquiry-btn-section">
+            <button class="enquiry-btn">Send us an Enquiry</button>
+          </div>
+
+          <!-- Popup Form Modal -->
+          <div class="popup-overlay" id="popup">
+            <div class="popup-content">
+              <button class="close-btn">&times;</button>
+
+              <form>
+                <input type="text" placeholder="Name" />
+                <input type="email" placeholder="Email Address" />
+                <input type="text" placeholder="Mobile Number" />
+
+                <!-- FIRST DROPDOWN -->
+                <div class="custom-dropdown main-dropdown">
+                  <div class="dropdown-selected">
+                    <span>Query Type</span>
+                    <img
+                      src="./assets/icons/dropdown.svg"
+                      alt="▼"
+                      class="arrow"
+                    />
+                  </div>
+                  <ul class="dropdown-list">
+                    <li data-value="Projects">
+                      Projects
+                      <img src="./assets/icons/tick.svg" class="tick" />
+                    </li>
+                    <li data-value="Media">
+                      Media <img src="./assets/icons/tick.svg" class="tick" />
+                    </li>
+                    <li data-value="Career">
+                      Career <img src="./assets/icons/tick.svg" class="tick" />
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- SECOND DROPDOWN -->
+                <div
+                  class="custom-dropdown project-dropdown"
+                  style="display: none"
+                >
+                  <div class="dropdown-selected">
+                    <span>Select Project</span>
+                    <img
+                      src="./assets/icons/dropdown.svg"
+                      alt="▼"
+                      class="arrow"
+                    />
+                  </div>
+                  <ul class="dropdown-list">
+                    <li data-value="Project 1">
+                      Project 1
+                      <img src="./assets/icons/tick.svg" class="tick" />
+                    </li>
+                    <li data-value="Project 2">
+                      Project 2
+                      <img src="./assets/icons/tick.svg" class="tick" />
+                    </li>
+                    <li data-value="Project 3">
+                      Project 3
+                      <img src="./assets/icons/tick.svg" class="tick" />
+                    </li>
+                  </ul>
+                </div>
+
+                <button type="submit">Send</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="info-main">
+            <div class="info-sub-main">
+              <div class="info-text-wrapper">
+                <div class="info-main-title">
+                  <p>
+                    Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed
+                    diam nonumy.
+                  </p>
+                </div>
+                <div class="info-sub-title">
+                  <p>+91 000 0000 000 | test1@gmail.com | test2@gmail.com</p>
+                </div>
+              </div>
+              <div class="info-block">
+                <p class="info-title">Sales Enquiry</p>
+                <div class="info-contact">
+                  <p>+91 000 0000 000</p>
+                  <p>test1@gmail.com</p>
+                </div>
+              </div>
+
+              <div class="info-block">
+                <p class="info-title">Redevelopment Centre</p>
+                <div class="info-contact">
+                  <p>+91 000 0000 000</p>
+                  <p>test@gmail.com</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <!-- Left Logo -->
+        <div class="footer-logo">LOGO</div>
+
+        <!-- Center Navigation -->
+        <nav class="footer-nav">
+          <ul>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">NRI Area</a></li>
+            <li><a href="#">News & Thoughts</a></li>
+            <li><a href="#">Employee Corner</a></li>
+            <li><a href="#">CSR</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Disclaimer</a></li>
+          </ul>
+        </nav>
+
+        <!-- Right Newsletter -->
+        <div class="footer-newsletter">
+          <p class="newsletter-title">Get the latest news</p>
+          <form>
+            <input type="email" placeholder="Enter email" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>An ISO 9001:2008 Certified Company</p>
+        <p class="copyright-text">© copyrights 2019</p>
+        <img src="./assets/icons/social_media.svg" alt="" />
+      </div>
+    </footer>
+    <script src="script/script.js"></script>
+  </body>
+</html>
